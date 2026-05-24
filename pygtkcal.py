@@ -10,7 +10,7 @@ from gi.repository import Gtk, Gdk, Gio, GLib
 
 class CalendarApp(Gtk.Application):
     def __init__(self):
-        super().__init__(application_id='com.example.pygtkcal')
+        super().__init__(application_id='com.walbrix.calendar')
         self.connect('activate', self.on_activate)
         self.last_displayed_day = None
         self.holidays = {} # {(year, month, day): name}

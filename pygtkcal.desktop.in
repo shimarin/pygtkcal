@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Name[ja]=カレンダー
+Comment=A simple, high-visibility desktop calendar
+Comment[ja]=視認性の高いシンプルなデスクトップカレンダー
+Exec=@BIN@
+Icon=@ICON@
+Terminal=false
+Categories=Office;Calendar;GTK;
+StartupWMClass=@APPID@

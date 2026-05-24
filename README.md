@@ -36,12 +36,44 @@ sudo emerge --ask dev-python/pygobject gui-libs/gtk
 以下のコマンドでアプリを起動します：
 
 ```bash
-python calendar_app.py
+python3 pygtkcal.py
 ```
 
 - **移動**: ウィンドウ内を左クリックしてドラッグ。
 - **リサイズ**: 右下のアイコンをドラッグ。
 - **終了**: ウィンドウ内を右クリックして「終了」を選択。
+
+## ビルド / インストール
+
+zipapp によりシステム Python 前提の単一実行ファイル (`build/pygtkcal`) を作り、
+GNU 流の `make install` でインストールします。
+
+```bash
+# ビルドのみ
+make                              # -> build/pygtkcal（単一実行ファイル）
+
+# 一般ユーザー（root 不要、~/.local に入る）
+make install                      # -> ~/.local/{bin,share/...}
+
+# システム全体
+sudo make install                # -> /usr/local/{bin,share/...}
+sudo make install PREFIX=/usr     # -> /usr/{bin,share/...}
+
+# パッケージビルド（ebuild の src_install 等）
+make install DESTDIR="${D}" PREFIX=/usr
+
+# アンインストール / クリーン
+make uninstall
+make clean
+```
+
+インストールされるもの:
+
+- 実行ファイル `pygtkcal`（`$(PREFIX)/bin`）
+- `.desktop` ランチャー（app_id = `com.walbrix.calendar`）
+- アイコン `pygtkcal.png`（`hicolor` の 128px。表示サイズはシェルがオートスケール）
+
+`~/.local/bin` が PATH に無い場合は通しておいてください。
 
 ## ライセンス
 
